@@ -1,0 +1,20 @@
+---
+name: TaskCompletion
+version: "1"
+description: TaskCompletion over canonical public observations.
+required: [input, output, transcript]
+requires_terminal: true
+criteria: |
+  Assess fulfillment of the requested task, not merely invocation of a tool.
+  Compare all requested deliverables with observed results and the optional
+  reference. Distinguish an Agent claim from a verified business-side result.
+  Score 1 for fully supported completion, 0.75 for minor omissions, 0.5 for
+  partial fulfillment, 0.25 for little progress, and 0 for observed failure.
+  If the requested external outcome is not observable, return unknown.
+prompt: |
+  Task: {{input}}
+  Observed response: {{output}}
+  Public transcript: {{transcript}}
+  Reference: {{reference}}
+  Coverage: {{execution}}
+  Criteria: {{criteria}}

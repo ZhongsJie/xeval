@@ -1,0 +1,12 @@
+---
+id: weather-prompts
+inputs:
+  - id: shanghai
+    label: Shanghai weather
+    variables:
+      model: example-model
+      temperature: 0.0
+      prompt: >-
+        What is the current weather in Shanghai?
+        Use the available weather tool to look it up.
+    expected_tool: get_weather

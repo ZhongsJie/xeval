@@ -1,0 +1,15 @@
+[agent]
+adapter = "xagent"
+base_url = "http://127.0.0.1:8080"
+
+[agent.auth]
+id_token = "replace-with-agent-token"
+
+[agent.session]
+path = "/gateway/v1/agent/chat/sessionId"
+
+[agent.send]
+path = "/gateway/v1/agent/chat/sendMessages"
+
+[agent.events]
+path = "/gateway/v1/agent/chat/sessions/{sessionId}/streamEvents"

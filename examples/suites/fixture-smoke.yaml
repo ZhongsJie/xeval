@@ -1,0 +1,10 @@
+---
+kind: suite
+id: fixture-smoke
+name: Offline harness smoke test
+version: "1"
+owner: xeval-maintainers
+purpose: smoke
+tasks:
+  - id: fixture-answer
+    path: ../fixtures/fixture-answer/task.yaml

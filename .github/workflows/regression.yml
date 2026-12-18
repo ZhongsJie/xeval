@@ -1,0 +1,65 @@
+---
+name: Regression gate
+"on":
+  workflow_call:
+    inputs:
+      baseline-artifact:
+        required: true
+        type: string
+      candidate-artifact:
+        required: true
+        type: string
+      policy:
+        required: false
+        type: string
+        default: examples/gates/regression.yaml
+      variable:
+        required: false
+        type: string
+        default: target_version
+      report-artifact:
+        required: false
+        type: string
+        default: regression-gate
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.baseline-artifact }}
+          path: ci-artifacts/baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.candidate-artifact }}
+          path: ci-artifacts/candidate
+      - name: Evaluate regression policy
+        env:
+          GATE_POLICY: ${{ inputs.policy }}
+          COMPARISON_VARIABLE: ${{ inputs.variable }}
+        shell: bash
+        run: |
+          arguments=()
+          if [[ -n "$COMPARISON_VARIABLE" ]]; then
+            arguments+=(--variable "$COMPARISON_VARIABLE")
+          fi
+          uv run --frozen xeval gate \
+            ci-artifacts/baseline ci-artifacts/candidate \
+            --policy "$GATE_POLICY" "${arguments[@]}" \
+            --output ci-artifacts/reports/gate.json --json
+      - name: Preserve gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.report-artifact }}
+          path: ci-artifacts/reports/gate.json
+          if-no-files-found: warn

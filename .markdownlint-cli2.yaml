@@ -1,0 +1,4 @@
+---
+config:
+  # Existing bilingual prose, links, and CLI examples use unwrapped lines.
+  MD013: false

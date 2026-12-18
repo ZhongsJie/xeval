@@ -1,0 +1,18 @@
+[agent]
+adapter = "xagent-workstation"
+base_url = "http://127.0.0.1:8080"
+
+[agent.auth]
+id_token = "replace-with-agent-token"
+
+[agent.send.headers]
+agent-id = "x-default"
+app-id = "X-web"
+system-name = "X-web"
+oac-id-token = "replace-with-oac-token"
+
+[agent.options]
+reasoning_effort = "on"
+
+[agent.options.knowledge_base]
+retrieval_strategy = "smart"

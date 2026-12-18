@@ -1,0 +1,20 @@
+---
+name: Factuality
+version: "1"
+description: Factuality over canonical public observations.
+required: [input, output, reference]
+requires_terminal: false
+criteria: |
+  Compare factual claims in the visible response against the supplied
+  reference facts. Ignore style and wording differences. A paraphrase is
+  acceptable; unsupported additional claims must not be treated as verified.
+  Score 1 for fully supported claims, 0.75 for minor unsupported details, 0.5
+  for material unsupported or conflicting claims, 0.25 for mostly unsupported
+  claims, and 0 for direct contradiction of core facts. Return unknown if the
+  reference is inadequate to evaluate the relevant factual claims. This is
+  reference-grounded consistency, not external fact checking.
+prompt: |
+  Question: {{input}}
+  Response: {{output}}
+  Reference facts: {{reference}}
+  Criteria: {{criteria}}

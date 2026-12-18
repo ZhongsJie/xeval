@@ -1,0 +1,7 @@
+---
+schema_version: 1
+min_pass_rate: 1.0
+max_unknown_rate: 0.0
+max_regressed_tasks: 0
+min_trials_per_task: 1
+critical_tasks: []

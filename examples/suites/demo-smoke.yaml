@@ -1,0 +1,10 @@
+---
+kind: suite
+id: demo-smoke
+name: Demo person lookup
+version: "1"
+owner: xeval-maintainers
+purpose: smoke
+tasks:
+  - id: demo-directory-lookup
+    path: ../demo/synthetic-directory-lookup

@@ -1,0 +1,4 @@
+[files]
+# Generated, minified bundles include third-party identifiers and browser event names.
+# Check the TypeScript/CSS sources; npm run check verifies generated asset parity.
+extend-exclude = ["src/xeval/viewer/static/dashboard.js", "src/xeval/viewer/static/dashboard.css"]

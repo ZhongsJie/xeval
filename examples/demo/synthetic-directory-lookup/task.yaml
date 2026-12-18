@@ -1,0 +1,51 @@
+---
+id: demo-directory-lookup
+name: 人员查询｜查找林示例 → 查询并展示候选人员
+input:
+  turns:
+    - timeout: 120
+      prompt: 找一下林示例
+graders:
+  - id: behavior
+    type: code
+    assertions:
+      - kind: event
+        name: 'First handoff: orchestrator -> directory-assistant'
+        config:
+          match: first
+          where:
+            kind:
+              equals: handoff
+          require:
+            source_agent:
+              equals: orchestrator
+            target_agent:
+              equals: directory-assistant
+      - kind: tool_called
+        name: Calls directory-search
+        config:
+          tool: directory-search
+  - id: response-quality
+    name: Response quality
+    type: llm
+    evaluator: Custom
+    template: evaluators/person_query_quality.yaml
+    reference: |
+      用户希望查找名为林示例的人员。应依据实际查询结果展示匹配人员；
+      同名候选需要合理区分或澄清。没有提供固定的权威人员名单，
+      不得预设林示例的部门、职位或联系方式，也不要求真的联系该人员。
+    threshold: 0.8
+stop_conditions:
+  - id: task-timeout
+    name: Task execution timeout
+    kind: timeout
+    config:
+      seconds: 120
+  - id: confirm-observed
+    name: Confirmation observed
+    kind: event
+    config:
+      where:
+        kind: {equals: interaction}
+        interaction_type: {equals: confirm}
+interactions: []

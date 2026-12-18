@@ -1,0 +1,36 @@
+---
+id: explicit-interactions
+input:
+  turns:
+    - timeout: 120
+      prompt: >-
+        Ask which environment to use before continuing.
+        Use the selected environment only.
+stop_conditions:
+  - id: task-timeout
+    name: Task execution timeout
+    kind: timeout
+    config:
+      seconds: 120
+  - id: confirm-observed
+    name: Confirmation observed
+    kind: event
+    config:
+      where:
+        kind: {equals: interaction}
+        interaction_type: {equals: confirm}
+interactions:
+  - event_type: approvalRequest
+    where:
+      input.approval_type:
+        equals: command
+      input.request.command:
+        equals: pwd
+    response:
+      decision: allow
+  - event_type: pendingTool
+    where:
+      tool_name:
+        equals: deployment-environment-input
+    response:
+      toolResult: staging

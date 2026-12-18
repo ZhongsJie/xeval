@@ -1,0 +1,21 @@
+---
+name: PlanAdherence
+version: "1"
+description: PlanAdherence over canonical public observations.
+required: [input, plan, steps]
+requires_terminal: true
+criteria: |
+  Compare observed execution with the explicit public plan. Identify supported
+  step matches, material omissions, changed order and unexplained deviations.
+  Allow justified adaptation when visible evidence explains it. Score 1 for
+  all planned obligations satisfied, 0.75 for minor justified deviations, 0.5
+  for partial adherence, 0.25 for little correspondence, and 0 for observed
+  abandonment. Do not conflate adherence with plan quality or business
+  success. Return unknown when steps cannot be mapped using available
+  evidence.
+prompt: |
+  Goal: {{input}}
+  Declared plan: {{plan}}
+  Observed steps: {{steps}}
+  Coverage: {{execution}}
+  Criteria: {{criteria}}

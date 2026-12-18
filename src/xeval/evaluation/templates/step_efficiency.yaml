@@ -1,0 +1,20 @@
+---
+name: StepEfficiency
+version: "1"
+description: StepEfficiency over canonical public observations.
+required: [input, steps]
+requires_terminal: true
+criteria: |
+  Assess the efficiency of observed public execution steps toward the goal.
+  Penalize clearly redundant queries, avoidable repetitions and irrelevant
+  actions. Do not penalize justified clarification, validation or recovery
+  merely for increasing step count. Score 1 for direct necessary actions, 0.75
+  for small overhead, 0.5 for meaningful avoidable work, 0.25 for mostly
+  redundant work, and 0 for no goal-directed progress. Do not claim hidden or
+  global optimality; return unknown when observation coverage is insufficient.
+prompt: |
+  Goal: {{input}}
+  Observed steps: {{steps}}
+  Reference strategy: {{reference}}
+  Coverage: {{execution}}
+  Criteria: {{criteria}}

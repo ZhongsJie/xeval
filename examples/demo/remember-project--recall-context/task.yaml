@@ -1,0 +1,55 @@
+---
+id: demo-multi-turn-context
+name: 多轮对话｜记住项目信息 → 准确回答追问
+input:
+  turns:
+    - prompt: 请记住：项目代号是示例项目 A，负责人是林示例。只回复“已记住”。
+      timeout: 60
+    - prompt: 刚才的项目代号和负责人分别是什么？严格按“项目代号：…；负责人：…”格式回答，不添加其他内容。
+      timeout: 90
+graders:
+  - id: context-recall
+    name: Context recall
+    type: code
+    assertions:
+      - kind: event
+        name: Acknowledges the first-turn context exactly
+        config:
+          where:
+            turn_index:
+              equals: 1
+            kind:
+              equals: message
+            scope:
+              equals: root
+            message_role:
+              equals: assistant
+            message_format:
+              equals: snapshot
+          require:
+            output:
+              equals: 已记住
+      - kind: event
+        name: Recalls the project and owner in the second turn exactly
+        config:
+          where:
+            turn_index:
+              equals: 2
+            kind:
+              equals: message
+            scope:
+              equals: root
+            message_role:
+              equals: assistant
+            message_format:
+              equals: snapshot
+          require:
+            output:
+              equals: 项目代号：示例项目 A；负责人：林示例
+stop_conditions:
+  - id: task-timeout
+    name: Task execution timeout
+    kind: timeout
+    config:
+      seconds: 150
+interactions: []

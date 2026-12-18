@@ -1,0 +1,28 @@
+---
+id: find-person-with-validated-tool-call
+name: 人员查询｜查找林示例 → 参数与关联结果验证
+input:
+  turns:
+    - prompt: 找一下林示例
+      timeout: 90
+graders:
+  - id: person-search
+    type: code
+    assertions:
+      - kind: tool_called
+        name: Searches the person with correct arguments and a successful result
+        config:
+          tool: directory-search
+          arguments:
+            type: {equals: user}
+            keyword: {equals: 林示例}
+          count: {min: 1, max: 1}
+          result:
+            status: success
+stop_conditions:
+  - id: task-deadline
+    name: Task execution timeout
+    kind: timeout
+    config:
+      seconds: 90
+interactions: []

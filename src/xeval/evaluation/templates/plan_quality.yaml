@@ -1,0 +1,19 @@
+---
+name: PlanQuality
+version: "1"
+description: PlanQuality over canonical public observations.
+required: [input, plan]
+requires_terminal: false
+criteria: |
+  Assess the explicit public plan itself: goal alignment, completeness,
+  prerequisites, logical ordering, actionable detail and unnecessary
+  complexity. Do not infer a plan from hidden reasoning or reconstruct one
+  from executed actions. Score 1 for complete and practical, 0.75 for minor
+  gaps, 0.5 for material gaps, 0.25 for major omissions, and 0 for an
+  unrelated or infeasible plan. Quality does not imply execution or
+  completion.
+prompt: |
+  Goal: {{input}}
+  Declared plan: {{plan}}
+  Reference guidance: {{reference}}
+  Criteria: {{criteria}}

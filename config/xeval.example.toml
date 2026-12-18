@@ -1,0 +1,48 @@
+# Copy to xeval.toml and replace credentials before running.
+[agent]
+adapter = "xagent"
+base_url = "http://127.0.0.1:3002"
+
+[agent.auth]
+id_token = "replace-with-agent-token"
+
+[agent.http]
+verify_tls = true
+use_environment_proxy = false
+
+[agent.options]
+memory_level = "disabledPrefetch"
+
+# Optional for code-only tasks; required for tasks with type = "llm" graders.
+[evaluation_model]
+base_url = "https://model.example/v1"
+model = "your-scoring-model"
+verify_tls = true
+timeout = 60
+concurrency = 2
+temperature = 0
+max_tokens = 2048
+token_limit_parameter = "max_tokens"
+max_input_chars = 32000
+max_response_chars = 16000
+
+[evaluation_model.auth]
+api_key = "replace-with-evaluation-model-api-key"
+
+# Optional custom headers; values are excluded from snapshots.
+# [evaluation_model.headers]
+# x-workspace-id = "your-workspace-id"
+
+
+# Optional declared controls. Omit unknown values rather than guessing them.
+# See doc/evaluation-workflows.md for tool definitions and controlled comparisons.
+# [experiment]
+# target_version = "agent-build-123"
+# tools_version = "tools-v1"
+# environment_version = "fixture-v1"
+# identity = "test-user-role-a"
+# clock = "2026-10-31T00:00:00+08:00"
+
+# Optional session navigation from report task names.
+[report]
+session_url_template = "https://agent.example/workstation/{sessionId}"

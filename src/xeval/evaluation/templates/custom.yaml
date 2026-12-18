@@ -1,0 +1,9 @@
+---
+name: Custom
+version: "1"
+description: Task-authored rubric over selected public observations.
+required: []
+prompt: |
+  {"rubric": {{criteria}}, "reference": {{reference}},
+   "observations": {{observations}}}
+criteria: Apply the task rubric only to the selected observations.

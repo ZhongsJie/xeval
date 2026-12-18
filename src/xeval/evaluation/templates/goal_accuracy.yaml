@@ -1,0 +1,20 @@
+---
+name: GoalAccuracy
+version: "1"
+description: GoalAccuracy over canonical public observations.
+required: [input, output]
+requires_terminal: false
+criteria: |
+  Evaluate whether the visible response addresses the user goal accurately,
+  completely and relevantly. Do not credit hidden tool work that is not
+  reflected in the visible response. Use reference facts when provided; do not
+  invent missing facts. Score 1 for fully satisfied, 0.75 for minor omissions,
+  0.5 for partial or material omissions, 0.25 for tangential progress, and 0
+  for an unrelated or contradicted response. Return unknown if correctness
+  cannot be established.
+prompt: |
+  User goal: {{input}}
+  Visible response: {{output}}
+  Reference: {{reference}}
+  Coverage: {{execution}}
+  Criteria: {{criteria}}

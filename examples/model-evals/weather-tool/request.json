@@ -1,0 +1,33 @@
+{
+  "model": "{{ model }}",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{{ prompt }}"
+    }
+  ],
+  "max_tokens": 128000,
+  "tool_choice": "auto",
+  "temperature": "{{ temperature }}",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a city.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

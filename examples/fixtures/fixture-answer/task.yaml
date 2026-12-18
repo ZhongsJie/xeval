@@ -1,0 +1,14 @@
+---
+id: fixture-answer
+name: Local fixture answer
+tags: [smoke]
+input:
+  turns:
+    - prompt: Return the fixture answer.
+graders:
+  - id: answer
+    type: code
+    assertions:
+      - kind: text
+        config:
+          contains: Observed answer

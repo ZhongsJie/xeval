@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1
+ARG PYTHON_IMAGE=python:3.12-slim-bookworm
+FROM node:22-bookworm-slim AS frontend
+WORKDIR /app/frontend/report
+COPY frontend/report/package.json frontend/report/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY frontend/report ./
+COPY src/xeval/viewer/static/index.html /app/src/xeval/viewer/static/index.html
+RUN npm run build
+
+FROM ${PYTHON_IMAGE} AS builder
+
+WORKDIR /app
+ENV UV_LINK_MODE=copy
+RUN apt-get -o Acquire::Retries=5 update \
+    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends binutils \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir uv==0.11.19
+
+COPY pyproject.toml uv.lock README.md LICENSE ./
+COPY src ./src
+RUN rm -rf src/xeval/viewer/static
+COPY --from=frontend /app/src/xeval/viewer/static ./src/xeval/viewer/static
+RUN uv sync --frozen --no-dev --group build
+RUN uv run --no-sync pyinstaller --noconfirm --clean --onefile \
+    --name xeval --paths src --collect-submodules xeval --collect-data xeval \
+    --specpath build --workpath build/pyinstaller --distpath dist \
+    src/xeval/cli/__main__.py
+
+# Smoke-test the Linux binary inside its target environment before exporting it.
+RUN ./dist/xeval --help
+COPY examples/demo ./example-tasks
+RUN ./dist/xeval validate example-tasks
+
+FROM scratch AS export
+COPY --from=builder /app/dist/xeval /xeval

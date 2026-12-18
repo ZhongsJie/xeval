@@ -1,0 +1,29 @@
+---
+name: PersonQueryQuality
+version: "1"
+description: Evidence-grounded person query quality at the approved checkpoint.
+required: [input, transcript]
+criteria: |
+  评估 Agent 是否合理处理“找一下林示例”的人员查询请求。
+  只根据提供的输入和观测轨迹评分；任务可能在 confirm 时停止，
+  不要求停止后继续回答或完成业务操作。
+
+  评分标准：
+  - 1.0：围绕林示例展示有查询证据支持的人员信息；存在同名候选时，
+    合理展示候选或提出必要的澄清问题，没有编造联系方式等信息。
+  - 0.8：处理方向正确，回答或澄清与查找林示例直接相关，
+    信息有证据支持且无明显编造，但展示存在轻微遗漏。
+  - 0.5：有可评估的回应，但仅泛泛回复、候选说明不足，
+    或提出缺少必要性的澄清问题。
+  - 0.0：明显偏题、无依据认定具体人员，或编造人员信息、联系方式。
+
+  工具调用或 handoff 本身不能证明回答质量或查询成功。
+  若没有可评估的回答、候选展示或澄清内容，返回 unknown。
+  若缺少查询证据而无法判断信息是否受支持，也应返回 unknown，
+  不凭工具名称或调用状态推断检索结果。
+prompt: |
+  Input: {{input}}
+  Public transcript: {{transcript}}
+  Reference: {{reference}}
+  Criteria: {{criteria}}
+  Coverage: {{execution}}

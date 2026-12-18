@@ -1,0 +1,57 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build and packaging artifacts
+/build/
+/dist/
+*.egg-info/
+.eggs/
+
+# Test, lint, type-checking, and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.tox/
+.nox/
+.coverage
+.coverage.*
+/coverage.xml
+/htmlcov/
+
+# Local credentials; keep distributable configuration examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local evaluation evidence, reports, and logs
+/.xeval/
+/results/
+*.log
+
+# OS and editor temporary files
+.DS_Store
+._*
+*~
+*.swp
+*.swo
+.agents/
+/frontend/report/node_modules/
+/.impeccable/questions/
+/.impeccable/mocks/
+/.impeccable/review/
+# Unified local runtime configuration (contains credentials)
+/xeval.toml
+/xeval.*.local.toml
+
+# Downloaded design-review references (not shipping assets)
+/.impeccable/reference/
+.codex/
+.claude/
+# Private evaluation cases and historical project notes
+/.local/
+/ci-artifacts/

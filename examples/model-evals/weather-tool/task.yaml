@@ -1,0 +1,12 @@
+---
+kind: model-eval
+id: weather-tool
+request:
+  url: https://model.example/v1/chat/completions
+  body_template: request.json
+  headers:
+    Authorization:
+      env: MODEL_GATEWAY_AUTHORIZATION
+output:
+  type: completions
+  check: tool_call
